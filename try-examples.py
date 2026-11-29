@@ -1,27 +1,18 @@
 #!/usr/bin/env python3
 
-import glob
 import pathlib
 import sys
 import subprocess
 
-import dmengine
+EXAMPLES = list(pathlib.Path('examples').glob('*.yaml'))
 
-EXAMPLES = 'examples/*.yaml'
-
-DIRECTORY = 'examples-output'
-
-PDF = False
+DIRECTORY = pathlib.Path('examples-output')
 
 
 print('run', [pathlib.Path(__file__).name] + sys.argv[1:])
 
-for filename in glob.glob(EXAMPLES):
-    print('', f'dmengine.calculate({filename!r}, directory={DIRECTORY!r}, pdf={PDF!r})', sep='\n')
-    analysis = dmengine.calculate(filename, directory=DIRECTORY, pdf=PDF)
-
-    cmd = [sys.executable, '-m', 'dmengine', filename, DIRECTORY]
-    if PDF:
-        cmd.append('--pdf')
+for path in EXAMPLES:
+    cmd = [sys.executable, '-m', 'dmengine', '--report', str(path), str(DIRECTORY)]
+    cmd += sys.argv[1:]
     print('', f'subprocess.run({cmd!r})', sep='\n')
     subprocess.run(cmd, check=True)
