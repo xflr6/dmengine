@@ -12,18 +12,18 @@ def is_transitive(paradigm) -> bool:
 
 def intrans_paradigm(headers, cells, *,
                      center: bool = False) -> str:
-    table = list(zip(headers[0], cells))
-    return tabular(table, col_headings=False, cnt_table=center)
+    rows = list(zip(headers[0], cells))
+    return tabular(rows, col_headings=False, cnt_table=center)
 
 
 def trans_paradigm(headers, cells, *,
                    caption: str = '', center: bool = False) -> str:
     (hrows, hcols) = headers
     ncols = len(hcols)
-    table = [[caption] + hcols]
-    table.extend([head] + list(row)
-                 for head, row in zip(hrows, grouper(ncols, cells)))
-    return tabular(table, cnt_table=center)
+    table_rows = [[caption] + hcols]
+    table_rows.extend([head] + list(rows)
+                      for head, rows in zip(hrows, grouper(ncols, cells)))
+    return tabular(table_rows, cnt_table=center)
 
 
 def collumns(cells, n_cols, n_rows):
@@ -36,9 +36,13 @@ def folded_paradigm(headers, cells, *,
                     center: bool = False) -> str:
     (r_headers, c_headers) = headers
     (n_rows, n_cols) = map(len, headers)
-    tabs = (tabular([['', h]] + list(zip(r_headers, col)), cnt_table=center)
-            for h, col in zip(c_headers, collumns(cells, n_rows, n_cols)))
-    return '\n'.join(tabs)
+
+    def itertabs():
+        for h, col in zip(c_headers, collumns(cells, n_rows, n_cols)):
+            rows = [['', h]] + list(zip(r_headers, col))
+            yield tabular(rows, cnt_table=center)
+
+    return '\n'.join(itertabs())
 
 
 def para_logs(paradigms, worklog):
@@ -50,14 +54,16 @@ def para_logs(paradigms, worklog):
 
 
 def paradigms(paradigms, worklog):
-    tabs = []
-    for paradigm, logs in para_logs(paradigms, worklog):
-        spellouts = [l['spellout'] for l in logs]  # noqa: E741
-        para_func = trans_paradigm if is_transitive(paradigm) else intrans_paradigm
-        tabs.append('\\subsection{%s}\n' % paradigm['name'])
-        tabs.append(para_func(paradigm['headers'],
-                              list(map(render_exponent, spellouts))))
-    return ''.join(tabs)
+
+    def iterparts():
+        for paradigm, logs in para_logs(paradigms, worklog):
+            yield '\\subsection{%s}\n' % paradigm['name']
+            para_func = trans_paradigm if is_transitive(paradigm) else intrans_paradigm
+            spellouts = [l['spellout'] for l in logs]  # noqa: E741
+            cells = list(map(render_exponent, spellouts))
+            yield para_func(paradigm['headers'], cells)
+
+    return ''.join(iterparts())
 
 
 def trans_inp(inp) -> str:
@@ -65,24 +71,26 @@ def trans_inp(inp) -> str:
 
 
 def input_paradigms(paradigms) -> str:
-    tabs = ['\\small\n']
-    for paradigm in paradigms:
-        tab = ['\\subsection{%s}\n' % paradigm['name']]
-        para_func = folded_paradigm if is_transitive(paradigm) else intrans_paradigm
-        tab.append(para_func(paradigm['headers'],
-                             list(map(trans_inp, paradigm['inputs'])),
-                             center=True))
-        tabs.append(''.join(tab))
-    return ''.join(tabs)
+
+    def iterparts():
+        yield '\\small\n'
+        for paradigm in paradigms:
+            yield '\\subsection{%s}\n' % paradigm['name']
+            para_func = folded_paradigm if is_transitive(paradigm) else intrans_paradigm
+            cells = list(map(trans_inp, paradigm['inputs']))
+            yield para_func(paradigm['headers'], cells, center=True)
+
+    return ''.join(iterparts())
 
 
 def input_paradigms_processed(paradigms, worklog) -> str:
-    tabs = ['\\small\n']
-    for paradigm, logs in para_logs(paradigms, worklog):
-        tab = ['\\subsection{%s}\n' % paradigm['name']]
-        para_func = folded_paradigm if is_transitive(paradigm) else intrans_paradigm
-        tab.append(para_func(paradigm['headers'],
-                             [render_slotlist(log['input_pst']) for log in logs],
-                             center=True))
-        tabs.append(''.join(tab))
-    return ''.join(tabs)
+
+    def iterparts():
+        yield '\\small\n'
+        for paradigm, logs in para_logs(paradigms, worklog):
+            yield '\\subsection{%s}\n' % paradigm['name']
+            para_func = folded_paradigm if is_transitive(paradigm) else intrans_paradigm
+            cells = [render_slotlist(log['input_pst']) for log in logs]
+            yield para_func(paradigm['headers'], cells, center=True)
+
+    return ''.join(iterparts())
