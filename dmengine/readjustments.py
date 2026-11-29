@@ -8,11 +8,11 @@ import itertools
 import operator
 import re
 
+from . import collection_types
 from . import exponents
 from . import meta
 from . import outcontexts
 from . import tools
-from . import types
 
 __all__ = ['Readjustment', 'Readjustments']
 
@@ -59,7 +59,7 @@ class Readjustment(metaclass=meta.FactoryMeta('kind')):  # type: ignore[metaclas
         raise NotImplementedError
 
 
-class Readjustments(types.Instances):
+class Readjustments(collection_types.Instances):
     """Sequence of readjustments to be executed after insertion."""
 
     new_item = Readjustment

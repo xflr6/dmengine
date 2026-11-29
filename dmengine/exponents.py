@@ -3,8 +3,8 @@
 import operator
 from typing import Self
 
+from . import collection_types
 from . import meta
-from . import types
 
 __all__ = ['Exponent', 'ExponentList']
 
@@ -73,7 +73,7 @@ class Exponent(metaclass=ExponentMeta):
         return not self == other
 
 
-class ExponentList(types.List):
+class ExponentList(collection_types.List):
     """List of exponents sortable by kind (prefix < stem < suffix)."""
 
     sortkey = operator.attrgetter('_sortslot')

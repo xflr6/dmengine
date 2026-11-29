@@ -6,12 +6,12 @@ import itertools
 import operator
 from typing import Self
 
+from . import collection_types
 from . import contexts
 from . import exponents
 from . import features
 from . import meta
 from . import tools
-from . import types
 
 __all__ = ['VocabularyItem', 'VocabularyItems', 'ViList']
 
@@ -68,7 +68,7 @@ class VocabularyItem:
         return mueller_specificity + (sum(len(c.features) for c in self.contexts),)
 
 
-class VocabularyItems(types.Instances):
+class VocabularyItems(collection_types.Instances):
     """Sequence of vocabulary items to be used in insertion."""
 
     new_item = VocabularyItem
@@ -91,7 +91,7 @@ class VocabularyItems(types.Instances):
                 self))
 
 
-class ViList(types.List):
+class ViList(collection_types.List):
     """List of vocabulary items sortable by specifity."""
 
     ExponentList = exponents.ExponentList
@@ -120,7 +120,7 @@ class ViList(types.List):
         return self.ExponentList(vi.exponent for vi in self)
 
 
-class Matching(types.StarInstances):
+class Matching(collection_types.StarInstances):
 
     new_item = collections.namedtuple('Match', ['head', 'vi'])  # type: ignore[name-match]  # noqa: E501
 

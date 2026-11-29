@@ -7,11 +7,11 @@ import collections
 import itertools
 import operator
 
+from . import collection_types
 from . import contexts
 from . import features
 from . import meta
 from . import tools
-from . import types
 
 __all__ = ['Rule', 'Rules']
 
@@ -59,7 +59,7 @@ class Rule(metaclass=meta.FactoryMeta('kind')):  # type: ignore[metaclass]  # no
         raise NotImplementedError
 
 
-class Rules(types.Instances):
+class Rules(collection_types.Instances):
     """Sequence of rules to be executed before insertion."""
 
     new_item = Rule

@@ -10,10 +10,10 @@ FeaturesContext
 import collections
 import itertools
 
+from . import collection_types
 from . import exponents
 from . import features
 from . import meta
-from . import types
 
 __all__ = ['ViContext', 'ViContexts']
 
@@ -25,7 +25,7 @@ class ViContext(metaclass=meta.FactoryMeta('scope', collections.OrderedDict)):  
         raise NotImplementedError
 
 
-class ViContexts(types.Instances):
+class ViContexts(collection_types.Instances):
     """Output context sequence created in predetermined order."""
 
     new_item = ViContext
@@ -34,7 +34,7 @@ class ViContexts(types.Instances):
         scopes = iter(self.new_item.subclasses)
         items = (self.new_item(s, kwcontexts[s])
                  for s in scopes if s in kwcontexts)
-        super(types.Instances, self).__init__(items)
+        super(collection_types.Instances, self).__init__(items)
 
     def items(self):
         for c in self:

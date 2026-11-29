@@ -10,9 +10,9 @@ InsertContext
 import collections
 import itertools
 
+from . import collection_types
 from . import features
 from . import meta
-from . import types
 
 __all__ = ['Context', 'Contexts']
 
@@ -35,7 +35,7 @@ class Context(metaclass=meta.FactoryMeta('scope', collections.OrderedDict)):  # 
         raise NotImplementedError
 
 
-class Contexts(types.Instances):
+class Contexts(collection_types.Instances):
     """List of contexts created in preconfigured order."""
 
     new_item = Context
@@ -44,7 +44,7 @@ class Contexts(types.Instances):
         scopes = iter(self.new_item.subclasses)
         items = (self.new_item(s, kwcontexts[s])
                  for s in scopes if s in kwcontexts)
-        super(types.Instances, self).__init__(items)
+        super(collection_types.Instances, self).__init__(items)
 
     def items(self):
         for c in self:

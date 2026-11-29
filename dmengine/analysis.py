@@ -7,11 +7,11 @@ from typing import Self
 import yaml
 
 from . import calculation
+from . import collection_types
 from . import features
 from . import readjustments
 from . import rules
 from . import tools
-from . import types
 from . import vis
 
 __all__ = ['Analysis']
@@ -60,9 +60,9 @@ class Analysis:
 
         self.paradigms = [collections.OrderedDict([
             ('name', p['name']),
-            ('headers', types.FlowList(p['headers'])),
-            ('inputs', list(map(types.FlowList, p['inputs']))),
-            ('spellouts_expected', types.List(p.get('spellouts_expected', []))),
+            ('headers', collection_types.FlowList(p['headers'])),
+            ('inputs', list(map(collection_types.FlowList, p['inputs']))),
+            ('spellouts_expected', collection_types.List(p.get('spellouts_expected', []))),
         ]) for p in cfg['paradigms']]
 
         inputs = (i for p in self.paradigms for i in p['inputs'])
@@ -100,7 +100,7 @@ class Analysis:
             yaml.dump(data, f)
 
 
-class SlotList(types.FlowList):
+class SlotList(collection_types.FlowList):
     """Hierarchy of potentially fused heads represented as sequence."""
 
     @classmethod
@@ -111,7 +111,7 @@ class SlotList(types.FlowList):
         return ' '.join(map(str, self))
 
 
-class Slot(types.List):
+class Slot(collection_types.List):
     """Sequence of heads that have been fused."""
 
     def __str__(self) -> str:
