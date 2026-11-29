@@ -15,6 +15,8 @@ from .vis import render_vis
 
 __all__ = ['Report']
 
+ENCODING = 'utf-8'
+
 
 log = logging.getLogger()
 
@@ -25,7 +27,7 @@ class Report:
     template = tools.current_path('template.tex')
 
     def __init__(self, analysis, *, filename=None, pdfname=None,
-                 encoding: str = 'utf-8') -> None:
+                 encoding: str = ENCODING) -> None:
         self.analysis = analysis
         if filename is None:
             filename = tools.swapext(analysis, 'tex')
@@ -64,7 +66,7 @@ class Report:
     def __repr__(self) -> str:
         return f'{self.__class__.__name__}({self.analysis!r})'
 
-    def save(self, *, encoding: str = 'utf-8', newline: str = '') -> None:
+    def save(self, *, encoding: str = ENCODING, newline: str = '') -> None:
         log.info('\tsave to %r..', self.filename)
         with open(self.template, encoding=encoding) as f:
             raw_template = f.read()

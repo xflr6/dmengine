@@ -16,6 +16,8 @@ from . import vis
 
 __all__ = ['Analysis']
 
+ENCODING = 'utf-8'
+
 
 log = logging.getLogger()
 
@@ -34,7 +36,7 @@ class Analysis:
     Calculator = calculation.Calculator
 
     def __init__(self, filename, *, directory=None,
-                 encoding: str = 'utf-8') -> None:
+                 encoding: str = ENCODING) -> None:
         self.filename = filename
         self.results = tools.derive_filename(filename,
                                              suffix='-results',
@@ -79,7 +81,7 @@ class Analysis:
         log.info('\tcalculate..')
         (self.worklog, self.outputs, self.spellouts) = self.calculator()
 
-    def save(self, *, encoding: str = 'utf-8', newline: str = '') -> None:
+    def save(self, *, encoding: str = ENCODING, newline: str = '') -> None:
         log.info('\tsave to %r..', self.results)
 
         data = collections.OrderedDict([
