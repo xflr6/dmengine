@@ -71,6 +71,7 @@ testpaths = ["dmengine", "tests"]
 addopts = [
   "--doctest-modules",
   "--doctest-glob='*.rst'",
+   "-r A",
   "--cov", "--cov-report=term", "--cov-report=html",
   "--strict-config", "--strict-markers",
 ]
