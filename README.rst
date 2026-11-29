@@ -39,8 +39,7 @@ This package runs under Python 3.11+, use pip_ to install:
 
     $ pip install dmengine
 
-This will also install the PyYAML_ and oset_ packages from PyPI as required
-dependencies.
+This will also install the PyYAML_ package from PyPI as required dependency.
 
 Converting the results to a **PDF report** also requires a **LaTeX
 distribution** (`TeX Live`_ and MikTeX_ should work). Make sure its executables
@@ -223,7 +222,6 @@ License
 .. _YAML: https://en.wikipedia.org/wiki/YAML
 .. _pip: https://pip.readthedocs.io
 .. _PyYAML: https://pypi.org/project/PyYAML/
-.. _oset: https://pypi.org/project/oset/
 .. _TeX Live: https://www.tug.org/texlive/
 .. _MikTeX: https://miktex.org
 

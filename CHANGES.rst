@@ -39,6 +39,9 @@ Drop Python 3.6 support.
 Version 0.3
 -----------
 
+Vendorize https://pypi.org/project/oset/0.1.3/ replacing required ``oset``
+PyPI package dependency.
+
 Drop Python 2 support.
 
 Tag Python 3.10 support.
