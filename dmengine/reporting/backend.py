@@ -25,7 +25,7 @@ def pdflatex_compile(filename, *, view: bool = False) -> None:
     cmd.append(filename)
 
     for _ in range(3):
-        subprocess.check_call(cmd)
+        subprocess.run(cmd, check=True)
     if view:
         open_viewer(tools.swapext(filename, 'pdf'))
 
@@ -39,7 +39,7 @@ def latexmk_compile(filename, *, view: bool = False) -> None:
     cmd.append(filename)
 
     with contextlib.chdir(compile_dir):
-        subprocess.check_call(cmd)
+        subprocess.run(cmd, check=True)
 
 
 def texify_compile(filename, *, view: bool = False) -> None:
@@ -51,7 +51,7 @@ def texify_compile(filename, *, view: bool = False) -> None:
     cmd.append(filename)
 
     with contextlib.chdir(compile_dir):
-        subprocess.check_call(cmd)
+        subprocess.run(cmd, check=True)
 
 
 @operator.call
