@@ -21,3 +21,12 @@ def fs():
 def test_init(fs):
     assert [(f.value, f.category) for f in fs.FeatureSet('+1 +sg').features] == \
            [('+1', 'person'), ('+sg', 'number')]
+
+
+def test_derive_name(fs):
+    names = [f.__name__ for f in fs]
+    assert names == ['PlusFirstFeature', 'MinusFirstFeature',
+                     'PlusSecondFeature', 'MinusSecondFeature',
+                     'PlusThirdFeature', 'MinusThirdFeature',
+                     'PlusSingularFeature', 'PlusPluralFeature',
+                     'MinusSingularFeature', 'MinusPluralFeature']

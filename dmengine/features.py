@@ -323,12 +323,15 @@ class FeatureSystem:
 
     @classmethod
     def derive_name(cls, value) -> str:
-        parts = []
-        for srpl in cls._derive_replaces:
-            for s, r in srpl:
-                if value.startswith(s):
-                    value = value[len(s):]
-                    parts.append(r)
-                    break
-        parts.append(value)
-        return ''.join(p.title() for p in parts)
+
+        def iterparts(value):
+            for srpl in cls._derive_replaces:
+                for s, r in srpl:
+                    if value.startswith(s):
+                        yield r
+                        value = value.removeprefix(s)
+                        # inner replacements lists should be mutually exclusive
+                        break
+            yield value
+
+        return ''.join(p.title() for p in iterparts(value))
