@@ -117,11 +117,12 @@ class Slot(collection_types.List):
     """Sequence of heads that have been fused."""
 
     def __str__(self) -> str:
-        return '#{}#'.format(' '.join(map(str, self)))
+        heads = ' '.join(map(str, self))
+        return f'#{heads}#'
 
 
 class Head(features.FeatureSet):
     """Head (morpheme, lexical item) as a (multi)set of morphosyntactic features."""
 
     def __str__(self) -> str:
-        return '[{}]'.format(super().__str__())
+        return f'[{super().__str__()}]'

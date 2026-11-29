@@ -3,12 +3,12 @@ from .common import tabular
 
 def render_feature(f) -> str:
     if isinstance(f, int):
-        f = '%+d' % f
+        f = f'{f:+d}'
     return f.replace('-', '$-$')
 
 
 def render_features(features, *, brackets: bool = False) -> str:
-    result = ','.join(render_feature(f) for f in features)
+    result = ','.join(map(render_feature, features))
     if brackets:
         result = f'$[${result}$]$'
     return result

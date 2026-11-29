@@ -50,7 +50,8 @@ class Instances(List):
         super().__init__(items)
 
     def __repr__(self) -> str:
-        return '[{}]'.format(',\n '.join(map(repr, self)))
+        items = ',\n '.join(map(repr, self))
+        return f'[{items}]'
 
 
 class StarInstances(List):
@@ -63,4 +64,5 @@ class StarInstances(List):
         super().__init__(items)
 
     def __repr__(self) -> str:
-        return '[{}]'.format(',\n '.join(map(repr, self)))
+        items = ',\n '.join(map(repr, self))
+        return f'[{items}]'

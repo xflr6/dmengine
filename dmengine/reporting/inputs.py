@@ -6,7 +6,8 @@ def render_slotlist(slots) -> str:
 
 
 def render_slot(slot) -> str:
-    return '\\#%s\\#' % ' '.join(map(render_head, slot))
+    heads = ' '.join(map(render_head, slot))
+    return f'\\#{heads}\\#'
 
 
 def render_head(head):
