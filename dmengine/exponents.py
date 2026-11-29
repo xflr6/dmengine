@@ -25,10 +25,10 @@ class ExponentMeta(type):
             raise ValueError
         elif value.startswith('-'):
             self = Suffix
-            form = value[1:]
+            form = value.removeprefix('-')
         elif value.endswith('-'):
             self = Prefix
-            form = value[:-1]
+            form = value.removesuffix('-')
         elif '-' not in value:
             self = Stem
             form = value
