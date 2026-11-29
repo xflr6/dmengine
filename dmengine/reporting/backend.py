@@ -19,42 +19,39 @@ def no_compile(filename, *, view: bool = False) -> None:
 
 def pdflatex_compile(filename, *, view: bool = False) -> None:
     """Compile LaTeX file by running pdflatex three times."""
-    pdflatex = ['pdflatex', '-output-format=pdf', '-interaction=batchmode', '-halt-on-error']
-    compile_dir = os.path.dirname(filename)
-    if compile_dir:
-        pdflatex.append(f'-output-directory={compile_dir}')
-    pdflatex.append(filename)
+    cmd = ['pdflatex', '-output-format=pdf', '-interaction=batchmode', '-halt-on-error']
+    if (compile_dir := os.path.dirname(filename)):
+        cmd.append(f'-output-directory={compile_dir}')
+    cmd.append(filename)
 
     for _ in range(3):
-        subprocess.check_call(pdflatex)
+        subprocess.check_call(cmd)
     if view:
         open_viewer(tools.swapext(filename, 'pdf'))
 
 
 def latexmk_compile(filename, *, view: bool = False) -> None:
     """Compile LaTeX file with the latexmk perl script."""
-    compile_dir, filename = os.path.split(filename)
-
-    latexmk = ['latexmk', '-pdf', '-silent']
+    cmd = ['latexmk', '-pdf', '-silent']
     if view:
-        latexmk.append('-pv')
-    latexmk.append(filename)
+        cmd.append('-pv')
+    (compile_dir, filename) = os.path.split(filename)
+    cmd.append(filename)
 
     with contextlib.chdir(compile_dir):
-        subprocess.check_call(latexmk)
+        subprocess.check_call(cmd)
 
 
 def texify_compile(filename, *, view: bool = False) -> None:
     """Compile LaTeX file using MikTeX's texify utility."""
-    compile_dir, filename = os.path.split(filename)  # texify has issues with remote directory
-
-    texify = ['texify', '--pdf', '--batch', '--verbose', '--quiet']
+    cmd = ['texify', '--pdf', '--batch', '--verbose', '--quiet']
     if view:
-        texify.append('--run-viewer')
-    texify.append(filename)
+        cmd.append('--run-viewer')
+    (compile_dir, filename) = os.path.split(filename)  # texify has issues with remote directory
+    cmd.append(filename)
 
     with contextlib.chdir(compile_dir):
-        subprocess.check_call(texify)
+        subprocess.check_call(cmd)
 
 
 @operator.call
