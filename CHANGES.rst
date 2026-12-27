@@ -2,10 +2,13 @@ Changelog
 =========
 
 
-Version 0.4.2 (in development)
-------------------------------
+Version 0.4.2
+-------------
 
 Fix Python version reported in ``--version`` output.
+
+Add toy examples/specificity.yaml illustrating the impact of specificity with
+single insertion.
 
 Drop Python 3.10 support.
 
